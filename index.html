@@ -5217,11 +5217,35 @@ window.wflVipSendMessage=function(id,number){
   const url=`https://wa.me/${phone}?text=${encodeURIComponent(messages[number])}`;
   window.open(url,'_blank','noopener,noreferrer');
 };
-window.wflConfirmDeleteVip=async function(id){
+window.wflConfirmDeleteVip=function(id){
   const r=wflVipRecords.find(x=>Number(x.id)===Number(id));
-  if(!r||!confirm(`¿Eliminar el registro VIP de ${r.nombre_alumno}? Esta acción lo quitará de la lista compartida.`))return;
-  try{await wflAdminRpc('wfl_vip_eliminar_con_pin',{p_id:Number(id),p_pin:wflAdminPinSession});wflVipSelectedId=null;const detail=document.getElementById('wflVipDetail');if(detail)detail.classList.add('hidden');await wflLoadVip();}
-  catch(e){console.error('Eliminar VIP:',e);alert('No se pudo eliminar el VIP: '+(e.message||e));}
+  const detail=document.getElementById('wflVipDetail');
+  if(!r||!detail)return;
+  let panel=document.getElementById('wflVipDeleteConfirm');
+  if(!panel){panel=document.createElement('div');panel.id='wflVipDeleteConfirm';panel.className='mt-3 rounded-xl border border-red-500/40 bg-red-950/30 p-3 space-y-3';detail.appendChild(panel);}
+  panel.innerHTML=`<p class="text-sm font-bold text-center">¿Eliminar el registro VIP de ${wflAdminEsc(r.nombre_alumno)}?</p><p class="text-[11px] opacity-70 text-center">Esta acción lo quitará de la lista compartida y no se puede deshacer.</p><div class="grid grid-cols-2 gap-2"><button type="button" id="wflVipDeleteCancel" class="rounded-xl p-3 text-xs font-black uppercase bg-white/10 text-white">Cancelar</button><button type="button" id="wflVipDeleteAccept" class="rounded-xl p-3 text-xs font-black uppercase bg-red-700 text-white">Sí, eliminar</button></div><div id="wflVipDeleteStatus" class="hidden text-xs text-center"></div>`;
+  panel.classList.remove('hidden');
+  panel.querySelector('#wflVipDeleteCancel').addEventListener('click',()=>panel.classList.add('hidden'));
+  panel.querySelector('#wflVipDeleteAccept').addEventListener('click',()=>window.wflExecuteDeleteVip(Number(id)));
+};
+window.wflExecuteDeleteVip=async function(id){
+  const r=wflVipRecords.find(x=>Number(x.id)===Number(id));
+  const panel=document.getElementById('wflVipDeleteConfirm');
+  const accept=document.getElementById('wflVipDeleteAccept');
+  const status=document.getElementById('wflVipDeleteStatus');
+  if(!r||!panel)return;
+  if(!wflAdminPinSession){wflAdminLock();return;}
+  if(accept){accept.disabled=true;accept.textContent='Eliminando...';}
+  try{
+    await wflAdminRpc('wfl_vip_eliminar_con_pin',{p_id:Number(id),p_pin:wflAdminPinSession});
+    wflVipSelectedId=null;
+    const detail=document.getElementById('wflVipDetail');if(detail)detail.classList.add('hidden');
+    await wflLoadVip();
+  }catch(e){
+    console.error('Eliminar VIP:',e);
+    if(status){status.textContent='No se pudo eliminar: '+(e.message||e);status.classList.remove('hidden');}
+    if(accept){accept.disabled=false;accept.textContent='Sí, eliminar';}
+  }
 };
 
 window.wflRenderGeneralStats=async function(academyName){
