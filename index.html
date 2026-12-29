@@ -3268,7 +3268,7 @@ No necesitamos estar seguros de que algo nos va a salir bien para animarnos a in
 <label class="block"><span class="text-[10px] font-black uppercase opacity-70 block mb-1">Cinturón actual</span><select class="w-full px-3 py-2.5 rounded-xl border border-white/10 bg-black/20 text-sm focus:outline-none" id="wflStudentBelt"></select></label>
 <label class="block"><span class="text-[10px] font-black uppercase opacity-70 block mb-1">🎟️ Código de invitación <span class="font-normal opacity-60 normal-case">(opcional)</span></span><input autocapitalize="characters" autocomplete="off" class="w-full px-3 py-2.5 rounded-xl border border-white/10 bg-black/20 text-sm focus:outline-none uppercase" id="wflStudentInvitationCode" maxlength="16" placeholder="Ej.: GENESIS24" spellcheck="false" type="text"/></label>
 <div class="text-[10px] opacity-55 -mt-1">Si alguien te invitó a Winners, ingresá su código. La bonificación queda pendiente de confirmación de la academia.</div>
-<label class="block"><span class="text-[10px] font-black uppercase opacity-70 block mb-1">PIN para editar</span><input autocomplete="new-password" class="w-full px-3 py-2.5 rounded-xl border border-white/10 bg-black/20 text-sm focus:outline-none" id="wflStudentPin" inputmode="numeric" maxlength="20" minlength="4" placeholder="Creá un PIN que recuerdes" type="password"/></label>
+<input id="wflStudentPin" type="hidden" value="" />
 <button class="w-full py-3 rounded-xl bg-sport-red text-white font-black uppercase text-sm" id="wflStudentSaveBtn" onclick="wflRegisterStudent()" type="button"><i class="fa-solid fa-floppy-disk mr-1"></i> Guardar estudiante</button>
 </div>
 <div class="text-xs opacity-70 text-center py-2" id="wflStudentsStatus">Cargando estudiantes...</div>
@@ -4792,7 +4792,7 @@ function wflRenderStudents(){
 window.wflSelectAcademy=function(name){wflSelectedAcademy=name;wflExpandedStudentId=null;const select=document.getElementById('wflStudentAcademy');if(select){const a=wflAcademies.find(x=>x.nombre===name);if(a)select.value=a.id;}wflRenderStudents();};
 window.wflToggleStudent=function(id){wflExpandedStudentId=wflExpandedStudentId===id?null:id;wflRenderStudents();};
 window.wflOpenStudentForm=function(){wflEditingStudentId=null;wflPendingStudentPhotoFile=null;wflPendingStudentPhotoUrl='';document.getElementById('wflStudentFormTitle').textContent='Registrar estudiante';document.getElementById('wflStudentSaveBtn').innerHTML='<i class="fa-solid fa-floppy-disk mr-1"></i> Guardar estudiante';document.getElementById('wflStudentFirstName').value='';document.getElementById('wflStudentLastName').value='';document.getElementById('wflStudentAge').value='';document.getElementById('wflStudentPhone').value='';document.getElementById('wflStudentBelt').value='';document.getElementById('wflStudentPin').value='';const inviteInput=document.getElementById('wflStudentInvitationCode');if(inviteInput)inviteInput.value='';const photoInput=document.getElementById('wflStudentPhotoInput');if(photoInput)photoInput.value='';wflSetStudentPhotoPreview('');const a=wflAcademies.find(x=>x.nombre===wflSelectedAcademy);if(a)document.getElementById('wflStudentAcademy').value=a.id;document.getElementById('wflStudentForm').classList.remove('hidden');document.getElementById('wflStudentFirstName').focus();};
-window.wflCloseStudentForm=function(){wflEditingStudentId=null;wflPendingStudentPhotoFile=null;wflPendingStudentPhotoUrl='';document.getElementById('wflStudentForm')?.classList.add('hidden');};
+window.wflCloseStudentForm=function(){wflEditingStudentId=null;wflPendingStudentPhotoFile=null;wflPendingStudentPhotoUrl='';const pinField=document.getElementById('wflStudentPin');if(pinField)pinField.value='';document.getElementById('wflStudentForm')?.classList.add('hidden');};
 function wflSetStudentPhotoPreview(url){const img=document.getElementById('wflStudentPhotoPreview');if(!img)return;img.src=url||'';img.style.display=url?'block':'none';}
 window.wflOpenStudentPhotoPicker=function(){
   const input=document.getElementById('wflStudentPhotoInput');
@@ -4821,7 +4821,7 @@ window.wflAskEditPin=function(id){
           <div class="flex items-center justify-between gap-3 mb-3">
             <div>
               <div id="wflPinTitle" class="font-black uppercase text-base">Editar estudiante</div>
-              <div class="text-xs opacity-60 mt-1">Ingresá el PIN de este estudiante</div>
+              <div class="text-xs opacity-60 mt-1">Ingresá el PIN administrativo de estudiantes</div>
             </div>
             <button type="button" class="wfl-pin-close" aria-label="Cerrar" data-wfl-pin-cancel>
               <i class="fa-solid fa-xmark"></i>
@@ -4975,9 +4975,10 @@ window.wflRegisterStudent=async function(){
   const edad=Number(document.getElementById('wflStudentAge')?.value);
   const telefono=String(document.getElementById('wflStudentPhone')?.value||'').trim();
   const cinturon=document.getElementById('wflStudentBelt')?.value;
-  const pin=document.getElementById('wflStudentPin')?.value.trim();
+  const pin=document.getElementById('wflStudentPin')?.value.trim()||'';
   const invitationCode=String(document.getElementById('wflStudentInvitationCode')?.value||'').trim().toUpperCase();
-  if(!nombre||!apellido||!academiaId||!Number.isInteger(edad)||edad<1||edad>120||!telefono||!cinturon||pin.length<4){alert('Completá todos los datos y usá un PIN de al menos 4 caracteres.');return;}
+  if(!nombre||!apellido||!academiaId||!Number.isInteger(edad)||edad<1||edad>120||!telefono||!cinturon){alert('Completá todos los datos del estudiante.');return;}
+  if(wflEditingStudentId && !pin){alert('Volvé a ingresar el PIN para editar este estudiante.');return;}
   if(wflEditingStudentId && invitationCode){alert('El código de invitación solo se usa al registrar un estudiante nuevo.');return;}
   const currentProfile=wflGetProfile();
   let invitationOwner=null;
@@ -5008,14 +5009,9 @@ window.wflRegisterStudent=async function(){
       }
       alert('Estudiante actualizado correctamente.');
     }else{
-      const {data,error}=await wflSupabase.rpc('registrar_estudiante_con_pin',{p_nombre:nombre,p_apellido:apellido,p_academia_id:academiaId,p_edad:edad,p_cinturon:cinturon,p_telefono:telefono,p_pin:pin});
+      const {data,error}=await wflSupabase.rpc('registrar_estudiante_fijo_con_foto',{p_nombre:nombre,p_apellido:apellido,p_academia_id:academiaId,p_edad:edad,p_cinturon:cinturon,p_telefono:telefono,p_foto_url:photoUrl||null});
       if(error)throw error;
       if(!data){throw new Error('No se recibió el ID del estudiante.');}
-      if(wflPendingStudentPhotoFile){
-        const {data:photoOk,error:photoError}=await wflSupabase.rpc('actualizar_foto_estudiante_con_pin',{p_id:data,p_foto_url:photoUrl,p_pin:pin});
-        if(photoError)throw photoError;
-        if(photoOk!==true)throw new Error('El estudiante se registró, pero no se pudo guardar la foto.');
-      }
       if(invitationOwner){
         const academyName=document.getElementById('wflStudentAcademy')?.selectedOptions?.[0]?.textContent||'Sin academia';
         const {data:inviteResult,error:inviteError}=await wflSupabase.rpc('registrar_invitacion_winners',{p_codigo_invitacion:invitationCode,p_invitador_profile_id:String(currentProfile.profileId),p_estudiante_id:String(data),p_estudiante_nombre:`${nombre} ${apellido}`,p_academia:academyName});
