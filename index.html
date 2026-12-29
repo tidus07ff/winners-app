@@ -5125,136 +5125,103 @@ window.wflOpenAdvancedModule=async function(type){
     title.textContent='VIP';
     content.innerHTML=`
       <div class="space-y-4 mt-3">
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="wflSelectVipAcademy('Winners Pocitos')" data-vip-academy="Winners Pocitos" class="wfl-vip-academy-tab sport-card p-3 rounded-xl text-xs font-black uppercase border border-white/10">Winners Pocitos</button>
-          <button type="button" onclick="wflSelectVipAcademy('Winners BZO')" data-vip-academy="Winners BZO" class="wfl-vip-academy-tab sport-card p-3 rounded-xl text-xs font-black uppercase border border-white/10">Winners BZO</button>
-        </div>
         <button type="button" onclick="wflOpenVipForm()" class="w-full sport-card p-4 rounded-xl flex items-center justify-between border border-fuchsia-500/20">
-          <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-fuchsia-500/15 text-fuchsia-300 flex items-center justify-center"><i class="fa-solid fa-plus"></i></div><div class="text-left"><div class="font-black uppercase text-sm">Agregar nuevo VIP</div><div class="text-[10px] opacity-60">Registrar los datos del día</div></div></div><i class="fa-solid fa-chevron-right text-xs opacity-50"></i>
+          <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-fuchsia-500/15 text-fuchsia-300 flex items-center justify-center"><i class="fa-solid fa-plus"></i></div><div class="text-left"><div class="font-black uppercase text-sm">Agregar nuevo VIP</div><div class="text-[10px] opacity-60">Registrar alumno y clase de prueba</div></div></div><i class="fa-solid fa-chevron-right text-xs opacity-50"></i>
         </button>
         <div id="wflVipForm" class="hidden sport-card p-4 rounded-xl space-y-3 border border-fuchsia-500/15">
           <div class="flex items-center justify-between"><h3 class="font-black uppercase text-sm">Nuevo registro VIP</h3><button type="button" onclick="wflCloseVipForm()" class="text-xs opacity-60"><i class="fa-solid fa-xmark"></i></button></div>
-          <div class="rounded-xl bg-black/10 border border-white/10 p-3 text-[10px] opacity-70">El registro se guarda automáticamente con la fecha de hoy.</div>
           <div class="grid grid-cols-1 gap-3">
-            <label class="block"><span class="text-[9px] font-black uppercase opacity-60 block mb-1">VIP del día de hoy</span><input id="wflVipToday" type="number" min="0" step="1" inputmode="numeric" class="w-full px-3 py-2.5 rounded-xl border border-white/10 bg-black/20 text-sm" placeholder="0"></label>
-            <label class="block"><span class="text-[9px] font-black uppercase opacity-60 block mb-1">Clases de presentación</span><input id="wflVipPresentations" type="number" min="0" step="1" inputmode="numeric" class="w-full px-3 py-2.5 rounded-xl border border-white/10 bg-black/20 text-sm" placeholder="0"></label>
-            <label class="block"><span class="text-[9px] font-black uppercase opacity-60 block mb-1">Nuevos miembros</span><input id="wflVipMembers" type="number" min="0" step="1" inputmode="numeric" class="w-full px-3 py-2.5 rounded-xl border border-white/10 bg-black/20 text-sm" placeholder="0"></label>
+            <label class="block"><span class="text-[9px] font-black uppercase opacity-60 block mb-1">Nombre del alumno</span><input id="wflVipStudentName" type="text" maxlength="120" autocomplete="name" class="w-full px-3 py-2.5 rounded-xl border border-white/10 bg-black/20 text-sm" placeholder="Nombre y apellido" required></label>
+            <label class="block"><span class="text-[9px] font-black uppercase opacity-60 block mb-1">Nombre del adulto responsable (opcional)</span><input id="wflVipAdultName" type="text" maxlength="120" class="w-full px-3 py-2.5 rounded-xl border border-white/10 bg-black/20 text-sm" placeholder="Dejar vacío si el alumno es mayor de edad"></label>
+            <label class="block"><span class="text-[9px] font-black uppercase opacity-60 block mb-1">Edad del alumno</span><input id="wflVipAge" type="number" min="1" max="110" step="1" inputmode="numeric" class="w-full px-3 py-2.5 rounded-xl border border-white/10 bg-black/20 text-sm" placeholder="Edad"></label>
+            <label class="block"><span class="text-[9px] font-black uppercase opacity-60 block mb-1">Día de clase de prueba</span><input id="wflVipTrialDate" type="date" class="w-full px-3 py-2.5 rounded-xl border border-white/10 bg-black/20 text-sm"></label>
+            <label class="block"><span class="text-[9px] font-black uppercase opacity-60 block mb-1">Hora de clase de prueba</span><input id="wflVipTrialTime" type="time" class="w-full px-3 py-2.5 rounded-xl border border-white/10 bg-black/20 text-sm"></label>
+            <label class="block"><span class="text-[9px] font-black uppercase opacity-60 block mb-1">Teléfono de contacto (con código de país)</span><input id="wflVipPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" class="w-full px-3 py-2.5 rounded-xl border border-white/10 bg-black/20 text-sm" placeholder="Ej.: +598 99 123 456"></label>
           </div>
-          <div class="rounded-xl border border-fuchsia-500/15 bg-fuchsia-500/5 p-3 space-y-2">
-            <div class="flex items-center justify-between gap-2"><div><div class="text-[9px] font-black uppercase opacity-60">Recorrido realizado</div><div class="text-[10px] opacity-50">Agregá todos los lugares visitados durante la captación.</div></div><button type="button" onclick="wflAddVipLocation()" class="w-9 h-9 rounded-xl bg-fuchsia-500/15 text-fuchsia-300 font-black text-lg">+</button></div>
-            <div id="wflVipLocations" class="space-y-2"></div>
-          </div>
-          <button type="button" onclick="wflSaveVip()" id="wflVipSaveBtn" class="w-full py-3 rounded-xl bg-fuchsia-600 text-white text-xs font-black uppercase"><i class="fa-solid fa-check mr-1"></i> Agregar registro</button>
+          <button type="button" onclick="wflSaveVip()" id="wflVipSaveBtn" class="w-full py-3 rounded-xl bg-fuchsia-600 text-white text-xs font-black uppercase"><i class="fa-solid fa-check mr-1"></i> Guardar VIP</button>
           <div id="wflVipFormStatus" class="hidden text-xs"></div>
         </div>
         <div id="wflVipStatus" class="text-[10px] opacity-60">Cargando VIP...</div>
         <div id="wflVipList" class="space-y-2"></div>
-        <div class="sport-card p-3 rounded-xl"><div class="font-black uppercase text-xs mb-1">Análisis de captación</div><div class="text-[9px] opacity-50 mb-3">Días, efectividad y lugares que mejor funcionan. Los registros eliminados se conservan para las estadísticas históricas.</div><div id="wflVipChart" class="w-full"></div></div>
+        <div id="wflVipDetail" class="hidden"></div>
       </div>`;
     box.classList.remove('hidden');
-    window.wflSelectVipAcademy('Winners Pocitos');
+    window.wflLoadVip();
+
   }
   box.scrollIntoView({behavior:'smooth',block:'nearest'});
 };
 
 
-let wflVipAcademy='Winners Pocitos';
 let wflVipRecords=[];
-function wflVipTodayISO(){const d=new Date();const off=d.getTimezoneOffset();const local=new Date(d.getTime()-off*60000);return local.toISOString().slice(0,10);}
-window.wflSelectVipAcademy=function(name){
-  wflVipAcademy=name;
-  document.querySelectorAll('.wfl-vip-academy-tab').forEach(b=>{const selected=b.dataset.vipAcademy===name;b.classList.toggle('border-fuchsia-400',selected);b.classList.toggle('bg-fuchsia-500/10',selected);});
-  wflLoadVip();
-};
+let wflVipSelectedId=null;
 window.wflOpenVipForm=function(){
-  const f=document.getElementById('wflVipForm'); if(!f)return;
+  const f=document.getElementById('wflVipForm');if(!f)return;
   f.classList.remove('hidden');
-  ['wflVipToday','wflVipPresentations','wflVipMembers'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
-  const wrap=document.getElementById('wflVipLocations'); if(wrap)wrap.innerHTML='';
-  wflAddVipLocation();
-  setTimeout(()=>document.getElementById('wflVipToday')?.focus(),80);
+  ['wflVipStudentName','wflVipAdultName','wflVipAge','wflVipTrialDate','wflVipTrialTime','wflVipPhone'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('wflVipFormStatus')?.classList.add('hidden');
+  setTimeout(()=>document.getElementById('wflVipStudentName')?.focus(),80);
 };
 window.wflCloseVipForm=function(){document.getElementById('wflVipForm')?.classList.add('hidden');};
-window.wflAddVipLocation=function(value=''){
-  const wrap=document.getElementById('wflVipLocations'); if(!wrap)return;
-  const row=document.createElement('div'); row.className='flex items-center gap-2';
-  row.innerHTML=`<span class="w-7 h-7 rounded-lg bg-white/5 flex items-center justify-center text-[10px] font-black opacity-60">📍</span><input type="text" class="wfl-vip-location flex-1 px-3 py-2.5 rounded-xl border border-white/10 bg-black/20 text-sm" placeholder="Ej.: Plaza 12" value="${wflAdminEsc(value)}"><button type="button" class="w-9 h-9 rounded-xl bg-red-500/10 text-red-300 text-sm" onclick="this.parentElement.remove()" aria-label="Quitar ubicación">×</button>`;
-  wrap.appendChild(row);
-};
 window.wflSaveVip=async function(){
   if(!wflAdminPinSession){wflAdminLock();return;}
-  const academy=wflAdminAcademies.find(a=>a.nombre===wflVipAcademy);
-  const date=wflVipTodayISO();
-  const vip=Number(document.getElementById('wflVipToday')?.value||0);
-  const pres=Number(document.getElementById('wflVipPresentations')?.value||0);
-  const members=Number(document.getElementById('wflVipMembers')?.value||0);
-  const recorrido=[...document.querySelectorAll('#wflVipLocations .wfl-vip-location')].map(i=>i.value.trim()).filter(Boolean);
-  const status=document.getElementById('wflVipFormStatus'); const btn=document.getElementById('wflVipSaveBtn');
-  if(!academy||!date||![vip,pres,members].every(Number.isInteger)||[vip,pres,members].some(v=>v<0)){if(status){status.textContent='Completá valores válidos (0 o más).';status.className='text-xs text-red-400';status.classList.remove('hidden');}return;}
-  if(!recorrido.length){if(status){status.textContent='Agregá al menos una ubicación del recorrido.';status.className='text-xs text-red-400';status.classList.remove('hidden');}return;}
-  btn.disabled=true;status?.classList.add('hidden');
+  const student=document.getElementById('wflVipStudentName')?.value.trim()||'';
+  const adult=document.getElementById('wflVipAdultName')?.value.trim()||'';
+  const age=Number(document.getElementById('wflVipAge')?.value);
+  const trialDate=document.getElementById('wflVipTrialDate')?.value||'';
+  const trialTime=document.getElementById('wflVipTrialTime')?.value||'';
+  const phone=document.getElementById('wflVipPhone')?.value.trim()||'';
+  const status=document.getElementById('wflVipFormStatus'),btn=document.getElementById('wflVipSaveBtn');
+  const digits=phone.replace(/\D/g,'');
+  const showError=m=>{if(status){status.textContent=m;status.className='text-xs text-red-400';status.classList.remove('hidden');}};
+  if(!student||!Number.isInteger(age)||age<1||age>110||!trialDate||!trialTime||digits.length<8){showError('Completá nombre, edad, día, hora y un teléfono válido.');return;}
+  btn.disabled=true;btn.classList.add('opacity-50');status?.classList.add('hidden');
   try{
-    let saved=false;
-    try{
-      await wflAdminRpc('registrar_vip_con_pin',{p_academia_id:Number(academy.id),p_fecha:date,p_vip_hoy:vip,p_clases_presentacion:pres,p_nuevos_miembros:members,p_recorrido:recorrido,p_pin:wflAdminPinSession});
-      saved=true;
-    }catch(firstError){
-      console.warn('El RPC VIP actual no acepta recorrido; guardando el registro base y la ruta localmente.',firstError);
-      await wflAdminRpc('registrar_vip_con_pin',{p_academia_id:Number(academy.id),p_fecha:date,p_vip_hoy:vip,p_clases_presentacion:pres,p_nuevos_miembros:members,p_pin:wflAdminPinSession});
-      const key='wfl_vip_recorridos_v1'; const all=JSON.parse(localStorage.getItem(key)||'{}');
-      const academyKey=String(academy.id); if(!Array.isArray(all[academyKey]))all[academyKey]=[];
-      all[academyKey].push({fecha:date,vip,pres,members,recorrido}); localStorage.setItem(key,JSON.stringify(all)); saved=true;
-    }
-    if(saved){alert('Registro VIP agregado correctamente.'); wflCloseVipForm(); await wflLoadVip();}
-  }catch(e){console.error('Guardar VIP:',e);if(status){status.textContent='No se pudo guardar el registro: '+(e.message||e);status.className='text-xs text-red-400';status.classList.remove('hidden');}}
-  finally{btn.disabled=false;}
+    await wflAdminRpc('wfl_vip_registrar_con_pin',{p_nombre_alumno:student,p_nombre_adulto:adult||null,p_edad:age,p_fecha_prueba:trialDate,p_hora_prueba:trialTime,p_telefono:phone,p_pin:wflAdminPinSession});
+    wflCloseVipForm();await wflLoadVip();alert('VIP guardado correctamente. Todos los administradores podrán verlo.');
+  }catch(e){console.error('Guardar VIP:',e);showError('No se pudo guardar en Supabase: '+(e.message||e));}
+  finally{btn.disabled=false;btn.classList.remove('opacity-50');}
 };
 window.wflLoadVip=async function(){
-  const status=document.getElementById('wflVipStatus'), list=document.getElementById('wflVipList');
-  if(!status||!list)return; status.textContent='Cargando VIP...'; list.innerHTML='<div class="sport-card p-3 rounded-xl text-center text-xs opacity-50">Cargando...</div>';
+  const status=document.getElementById('wflVipStatus'),list=document.getElementById('wflVipList');
+  if(!status||!list)return;
+  status.textContent='Cargando registros compartidos...';list.innerHTML='<div class="sport-card p-3 rounded-xl text-center text-xs opacity-50">Cargando...</div>';
   try{
-    const data=await wflAdminRpc('listar_vip_con_pin',{p_pin:wflAdminPinSession});
+    const data=await wflAdminRpc('wfl_vip_listar_con_pin',{p_pin:wflAdminPinSession});
     wflVipRecords=Array.isArray(data)?data:[];
-    const localRoutes=JSON.parse(localStorage.getItem('wfl_vip_recorridos_v1')||'{}');
-    const academy=wflAdminAcademies.find(a=>a.nombre===wflVipAcademy); const routeRows=academy?((localRoutes[String(academy.id)]||[])):[];
-    wflVipRecords=wflVipRecords.map(r=>{const match=routeRows.filter(x=>x.fecha===String(r.fecha)&&Number(x.vip)===Number(r.vip_hoy)&&Number(x.pres)===Number(r.clases_presentacion)&&Number(x.members)===Number(r.nuevos_miembros)).pop();return match?{...r,recorrido:match.recorrido}:r;});
-    const active=wflVipRecords.filter(r=>r.academia_nombre===wflVipAcademy&&!r.eliminado_en);
-    list.innerHTML=active.length?active.map(r=>`<div class="sport-card p-3 rounded-xl border border-white/10"><div class="flex items-center justify-between gap-2"><div><div class="font-black text-sm">${wflAdminEsc(new Date(r.fecha+'T12:00:00').toLocaleDateString('es-UY',{dateStyle:'medium'}))}</div><div class="text-[10px] opacity-50 mt-1">VIP · ${Number(r.vip_hoy)||0} &nbsp;|&nbsp; Presentación · ${Number(r.clases_presentacion)||0} &nbsp;|&nbsp; Nuevos · ${Number(r.nuevos_miembros)||0}</div>${Array.isArray(r.recorrido)&&r.recorrido.length?`<div class="text-[10px] text-fuchsia-300 mt-2">📍 ${r.recorrido.map(wflAdminEsc).join(' → ')}</div>`:''}</div><button type="button" onclick="wflConfirmDeleteVip(${Number(r.id)})" class="shrink-0 px-3 py-2 rounded-xl bg-red-500/10 text-red-300 text-[10px] font-black uppercase"><i class="fa-solid fa-trash mr-1"></i>Eliminar</button></div></div>`).join(''):'<div class="sport-card p-3 rounded-xl text-center text-xs opacity-50">No hay registros VIP para esta academia.</div>';
-    status.textContent=`${active.length} registro${active.length===1?'':'s'} activo${active.length===1?'':'s'} · ${wflVipAcademy}`;
-    wflRenderVipChart(wflVipRecords.filter(r=>r.academia_nombre===wflVipAcademy));
-  }catch(e){console.error('Cargar VIP:',e);status.textContent='No se pudieron cargar los registros VIP. Revisá la conexión con Supabase.';list.innerHTML='<div class="sport-card p-3 rounded-xl text-center text-red-300 text-xs">No se pudo cargar el historial VIP.</div>';}
+    status.textContent=`${wflVipRecords.length} VIP registrado${wflVipRecords.length===1?'':'s'} · Lista compartida entre administradores`;
+    list.innerHTML=wflVipRecords.length?wflVipRecords.map(r=>`<button type="button" onclick="wflOpenVipDetail(${Number(r.id)})" class="w-full text-left sport-card p-4 rounded-xl border border-white/10 flex items-center justify-between gap-3"><span class="min-w-0"><span class="block font-black text-sm truncate">${wflAdminEsc(r.nombre_alumno)}</span><span class="block text-[10px] opacity-55 mt-1">Prueba: ${wflAdminEsc(wflVipFormatDate(r.fecha_prueba))} · ${wflAdminEsc(String(r.hora_prueba||'').slice(0,5))}</span></span><i class="fa-solid fa-chevron-right text-xs opacity-50"></i></button>`).join(''):'<div class="sport-card p-4 rounded-xl text-center text-xs opacity-55">Todavía no hay VIP registrados.</div>';
+    const detail=document.getElementById('wflVipDetail');if(detail&&wflVipSelectedId&&!wflVipRecords.some(r=>Number(r.id)===Number(wflVipSelectedId))){detail.classList.add('hidden');wflVipSelectedId=null;}
+    if(detail&&!detail.classList.contains('hidden')&&wflVipSelectedId)wflOpenVipDetail(wflVipSelectedId);
+  }catch(e){console.error('Cargar VIP:',e);status.textContent='No se pudieron cargar los VIP desde Supabase.';list.innerHTML='<div class="sport-card p-3 rounded-xl text-center text-red-300 text-xs">Error al cargar. Revisá la conexión y las funciones SQL de VIP.</div>';}
 };
-function wflRenderVipChart(records){
-  const el=document.getElementById('wflVipChart'); if(!el)return;
-  const rows=records.reduce((map,r)=>{const k=String(r.fecha);if(!map[k])map[k]={fecha:k,vip:0,pres:0,members:0,recorrido:[]};map[k].vip+=Number(r.vip_hoy)||0;map[k].pres+=Number(r.clases_presentacion)||0;map[k].members+=Number(r.nuevos_miembros)||0;if(Array.isArray(r.recorrido))map[k].recorrido.push(...r.recorrido);return map;},{});
-  const data=Object.values(rows);
-  if(!data.length){el.innerHTML='<div class="text-xs opacity-50 p-4 text-center">Todavía no hay datos históricos para mostrar.</div>';return;}
-  const totalVip=data.reduce((n,r)=>n+r.vip,0), totalPres=data.reduce((n,r)=>n+r.pres,0), totalMembers=data.reduce((n,r)=>n+r.members,0);
-  const days=new Array(7).fill(0); data.forEach(r=>{const d=new Date(r.fecha+'T12:00:00').getDay();days[(d+6)%7]+=r.vip;});
-  const dayNames=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo']; const maxDay=Math.max(...days,1);
-  const locations={}; data.forEach(r=>r.recorrido.forEach(loc=>{const k=String(loc).trim();if(k)locations[k]=(locations[k]||0)+r.vip;}));
-  const topLocations=Object.entries(locations).sort((a,b)=>b[1]-a[1]).slice(0,6);
-  const avgVip=totalVip/data.length, avgPres=totalPres/data.length, avgMembers=totalMembers/data.length;
-  const vipToPres=totalVip?totalPres/totalVip*100:0, presToMember=totalPres?totalMembers/totalPres*100:0, vipToMember=totalVip?totalMembers/totalVip*100:0;
-  const bar=(label,val,max,cls)=>`<div class="space-y-1"><div class="flex justify-between text-[10px] font-black"><span>${label}</span><span>${val}</span></div><div class="h-2 rounded-full bg-white/5 overflow-hidden"><div class="h-full rounded-full ${cls}" style="width:${Math.max(2,(val/max)*100)}%"></div></div></div>`;
-  el.innerHTML=`<div class="space-y-4">
-    <div class="grid grid-cols-3 gap-2">
-      <div class="rounded-xl bg-fuchsia-500/10 p-3 text-center"><div class="text-[9px] uppercase opacity-60">Prom. VIP/día</div><div class="text-xl font-black text-fuchsia-300">${avgVip.toFixed(1)}</div></div>
-      <div class="rounded-xl bg-amber-500/10 p-3 text-center"><div class="text-[9px] uppercase opacity-60">Prom. presentación</div><div class="text-xl font-black text-amber-300">${avgPres.toFixed(1)}</div></div>
-      <div class="rounded-xl bg-emerald-500/10 p-3 text-center"><div class="text-[9px] uppercase opacity-60">Prom. miembros</div><div class="text-xl font-black text-emerald-300">${avgMembers.toFixed(1)}</div></div>
-    </div>
-    <div class="rounded-xl border border-white/10 p-3"><div class="font-black uppercase text-xs mb-3">Efectividad</div><div class="grid grid-cols-3 gap-2 text-center"><div><div class="text-lg font-black text-amber-300">${vipToPres.toFixed(1)}%</div><div class="text-[8px] uppercase opacity-50">VIP → presentación</div></div><div><div class="text-lg font-black text-emerald-300">${presToMember.toFixed(1)}%</div><div class="text-[8px] uppercase opacity-50">Presentación → miembro</div></div><div><div class="text-lg font-black text-fuchsia-300">${vipToMember.toFixed(1)}%</div><div class="text-[8px] uppercase opacity-50">VIP → miembro</div></div></div></div>
-    <div class="rounded-xl border border-white/10 p-3"><div class="font-black uppercase text-xs mb-3">Días con más VIP</div><div class="space-y-2">${days.map((v,i)=>bar(dayNames[i],v,maxDay,'bg-fuchsia-500')).join('')}</div></div>
-    <div class="rounded-xl border border-white/10 p-3"><div class="font-black uppercase text-xs mb-3">Lugares con más VIP</div>${topLocations.length?`<div class="space-y-2">${topLocations.map(([loc,v])=>bar('📍 '+wflAdminEsc(loc),v,Math.max(topLocations[0][1],1),'bg-cyan-400')).join('')}</div>`:'<div class="text-[10px] opacity-50">Todavía no hay recorridos registrados.</div>'}</div>
-  </div>`;
-}
-window.wflConfirmDeleteVip=function(id){
-  let modal=document.getElementById('wflVipDeleteModal');
-  if(!modal){modal=document.createElement('div');modal.id='wflVipDeleteModal';modal.className='fixed inset-0 z-[10000] hidden items-center justify-center bg-black/75 p-4';modal.innerHTML='<div class="w-full max-w-sm sport-card rounded-2xl p-5 space-y-4" onclick="event.stopPropagation()"><div class="text-center"><div class="w-12 h-12 mx-auto rounded-xl bg-red-500/15 text-red-300 flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-triangle-exclamation"></i></div><h3 class="font-black uppercase">Eliminar registro VIP</h3><p class="text-xs opacity-60 mt-1">Se quitará de la lista activa, pero se conservará en las estadísticas históricas.</p></div><div class="grid grid-cols-2 gap-2"><button type="button" id="wflVipDeleteCancel" class="py-3 rounded-xl bg-white/10 text-xs font-black uppercase">Cancelar</button><button type="button" id="wflVipDeleteConfirm" class="py-3 rounded-xl bg-red-600 text-white text-xs font-black uppercase">Eliminar</button></div></div>';document.body.appendChild(modal);}
-  const close=()=>{modal.classList.add('hidden');modal.classList.remove('flex');};
-  document.getElementById('wflVipDeleteCancel').onclick=close;
-  document.getElementById('wflVipDeleteConfirm').onclick=async()=>{try{await wflAdminRpc('eliminar_vip_con_pin',{p_id:Number(id),p_pin:wflAdminPinSession});close();await wflLoadVip();}catch(e){console.error(e);alert('No se pudo eliminar el registro VIP.');}};
-  modal.classList.remove('hidden');modal.classList.add('flex');
+function wflVipFormatDate(value){if(!value)return '—';const d=new Date(String(value).slice(0,10)+'T12:00:00');return Number.isNaN(d.getTime())?String(value):d.toLocaleDateString('es-UY',{dateStyle:'medium'});}
+window.wflOpenVipDetail=function(id){
+  const r=wflVipRecords.find(x=>Number(x.id)===Number(id));const el=document.getElementById('wflVipDetail');if(!r||!el)return;
+  wflVipSelectedId=Number(id);
+  const salutation=(r.nombre_adulto||'').trim()||r.nombre_alumno;
+  el.innerHTML=`<div class="sport-card p-4 rounded-xl border border-fuchsia-500/20 space-y-3"><div class="flex items-center justify-between gap-2"><h3 class="font-black uppercase text-sm">Ficha VIP</h3><button type="button" onclick="wflCloseVipDetail()" class="text-xs opacity-60"><i class="fa-solid fa-xmark mr-1"></i>Cerrar</button></div><div class="space-y-2 text-sm"><div><span class="text-[9px] uppercase opacity-50 block">Alumno</span><b>${wflAdminEsc(r.nombre_alumno)}</b></div><div><span class="text-[9px] uppercase opacity-50 block">Adulto responsable</span><b>${wflAdminEsc(r.nombre_adulto||'No indicado · alumno mayor de edad')}</b></div><div class="grid grid-cols-2 gap-3"><div><span class="text-[9px] uppercase opacity-50 block">Edad</span><b>${Number(r.edad)} años</b></div><div><span class="text-[9px] uppercase opacity-50 block">Teléfono</span><b>${wflAdminEsc(r.telefono)}</b></div></div><div><span class="text-[9px] uppercase opacity-50 block">Día de clase de prueba</span><b>${wflAdminEsc(wflVipFormatDate(r.fecha_prueba))}</b></div><div><span class="text-[9px] uppercase opacity-50 block">Hora</span><b>${wflAdminEsc(String(r.hora_prueba||'').slice(0,5))}</b></div></div><div class="border-t border-white/10 pt-3 space-y-2"><button type="button" onclick="wflVipSendMessage(${Number(r.id)},1)" class="w-full rounded-xl bg-green-700 hover:bg-green-600 text-white p-3 text-xs font-black uppercase"><i class="fa-brands fa-whatsapp mr-2"></i>Enviar mensaje 1</button><button type="button" onclick="wflVipSendMessage(${Number(r.id)},2)" class="w-full rounded-xl bg-green-700 hover:bg-green-600 text-white p-3 text-xs font-black uppercase"><i class="fa-brands fa-whatsapp mr-2"></i>Enviar mensaje 2</button><button type="button" onclick="wflVipSendMessage(${Number(r.id)},3)" class="w-full rounded-xl bg-green-700 hover:bg-green-600 text-white p-3 text-xs font-black uppercase"><i class="fa-brands fa-whatsapp mr-2"></i>Enviar mensaje 3</button><button type="button" onclick="wflConfirmDeleteVip(${Number(r.id)})" class="w-full rounded-xl bg-red-700 hover:bg-red-600 text-white p-3 text-xs font-black uppercase"><i class="fa-solid fa-trash mr-2"></i>Eliminar VIP</button></div></div>`;
+  el.classList.remove('hidden');el.scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+window.wflCloseVipDetail=function(){const el=document.getElementById('wflVipDetail');if(el)el.classList.add('hidden');wflVipSelectedId=null;};
+window.wflVipSendMessage=function(id,number){
+  const r=wflVipRecords.find(x=>Number(x.id)===Number(id));if(!r)return;
+  const phone=String(r.telefono||'').replace(/\D/g,'');if(phone.length<8){alert('El teléfono guardado no parece válido. Editá el registro en Supabase antes de enviar.');return;}
+  const who=(r.nombre_adulto||'').trim()||r.nombre_alumno;
+  const day=wflVipFormatDate(r.fecha_prueba),time=String(r.hora_prueba||'').slice(0,5),student=r.nombre_alumno;
+  const messages={
+    1:`¡Hola, ${who}! ¿Cómo está? 😊\n\nLe saludamos de parte de Winners For Life. Queríamos recordarle que la clase de prueba de ${student} ya quedó registrada.\n\n¡Los esperamos con mucho entusiasmo el ${day} a las ${time}!\n\nMuchas gracias por confiar en nosotros. ¡Será un placer recibirlos!\n\nSaludos cordiales,\nEquipo Winners For Life 🥋`,
+    2:`¡Hola, ${who}! ¿Cómo está? 😊\n\nLe escribimos nuevamente de parte de Winners For Life para recordarle la clase de prueba de ${student}, programada para el ${day} a las ${time}.\n\nEn nuestra academia trabajamos mucho más que las artes marciales. Enseñamos valores como el respeto, la disciplina, el autocontrol, la confianza y la autoestima. Son herramientas que ayudan a crecer, superar desafíos y desenvolverse mejor dentro y fuera de la academia.\n\n¡Nos encantaría compartir esta experiencia con ustedes!\n\nMuchas gracias por su tiempo. Reciba un cordial saludo.\nEquipo Winners For Life 🥋`,
+    3:`¡Hola, ${who}! ¿Cómo está? 😊\n\nLe escribimos de parte de Winners For Life para recordarle que ¡hoy es la clase de prueba de ${student}!\n\nLos esperamos con mucho entusiasmo a las ${time}.\n\n¡Estamos deseando recibirlos y compartir una linda experiencia!\n\nMuchas gracias por elegirnos.\n\n¡Saludos cordiales!\nEquipo Winners For Life 🥋`
+  };
+  const url=`https://wa.me/${phone}?text=${encodeURIComponent(messages[number])}`;
+  window.open(url,'_blank','noopener,noreferrer');
+};
+window.wflConfirmDeleteVip=async function(id){
+  const r=wflVipRecords.find(x=>Number(x.id)===Number(id));
+  if(!r||!confirm(`¿Eliminar el registro VIP de ${r.nombre_alumno}? Esta acción lo quitará de la lista compartida.`))return;
+  try{await wflAdminRpc('wfl_vip_eliminar_con_pin',{p_id:Number(id),p_pin:wflAdminPinSession});wflVipSelectedId=null;const detail=document.getElementById('wflVipDetail');if(detail)detail.classList.add('hidden');await wflLoadVip();}
+  catch(e){console.error('Eliminar VIP:',e);alert('No se pudo eliminar el VIP: '+(e.message||e));}
 };
 
 window.wflRenderGeneralStats=async function(academyName){
@@ -5988,7 +5955,7 @@ window.wflAdminOpenScreen=async function(type){
     if(type==='ingresosStats'){wflAdvancedIncomeAcademy=wflAdminSelectedAcademy;wflRenderAdvancedIncomeCharts();}
     if(type==='estudiantes'){wflMonthlyAcademy=wflAdminSelectedAcademy;wflLoadMonthlyControl();}
     if(type==='general'){wflRenderGeneralStats(wflAdminSelectedAcademy);}
-    if(type==='vip'){wflVipAcademy=wflAdminSelectedAcademy;wflLoadVip();}
+    if(type==='vip'){wflLoadVip();}
   }
 };
 </script>
